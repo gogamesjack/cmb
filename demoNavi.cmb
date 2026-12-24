@@ -1,0 +1,31 @@
+preload = true;
+
+PLAYER = @a;
+NAVI = @e[tag=navi];
+
+first {
+    naviState: int2;
+    naviState = {
+        0: Cutscene,
+        1: Follow,
+        2: Alert,
+        3: Roam,
+    };
+}
+
+last {
+    // scoreboard setup, if needed
+}
+
+naviFollow {
+    R: if naviState == Follow
+        as NAVI
+        at PLAYER
+        tp ^^^1 facing PLAYER;
+
+    C: asat NAVI
+        tp self ~~~~-90;
+
+    C: asat NAVI
+        tp self ^^^2 facing PLAYER;
+}
