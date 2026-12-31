@@ -1,4 +1,6 @@
 .venv/
+.venv-win/
+.cmb-setup.log
 __pycache__/
 *.pyc
 *.egg-info/

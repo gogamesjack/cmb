@@ -1,4 +1,35 @@
 #!/bin/sh
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 cd "$project_dir" || exit 1
+PATH="/Library/Frameworks/Python.framework/Versions/Current/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH
+
+alert() {
+    /usr/bin/osascript -e "display alert \"CMB Compiler\" message \"$1\"" >/dev/null 2>&1
+}
+
+if [ ! -x "$project_dir/.venv/bin/python" ]; then
+    python_cmd=""
+    for candidate in python3 python3.15 python3.14 python3.13 python3.12 python3.11 python3.10; do
+        if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c 'import sys; assert sys.version_info >= (3, 10)' >/dev/null 2>&1; then
+            python_cmd="$candidate"
+            break
+        fi
+    done
+    if [ -z "$python_cmd" ] || ! "$python_cmd" -m venv "$project_dir/.venv"; then
+        alert "Install Python 3.10 or newer, then open this app again."
+        exit 1
+    fi
+fi
+
+if ! "$project_dir/.venv/bin/python" -c 'import tkinter' >/dev/null 2>&1; then
+    alert "This Python installation needs Tkinter to show the CMB window."
+    exit 1
+fi
+if ! "$project_dir/.venv/bin/python" -c 'import nbtlib' >/dev/null 2>&1; then
+    if ! "$project_dir/.venv/bin/python" -m pip install -e . > "$project_dir/.cmb-setup.log" 2>&1; then
+        alert "Setup failed. See .cmb-setup.log in the CMB folder."
+        exit 1
+    fi
+fi
 exec "$project_dir/.venv/bin/python" -m cmb.gui

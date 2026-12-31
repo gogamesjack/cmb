@@ -2,11 +2,15 @@
 
 CMB turns concise command-block source into a Minecraft Bedrock `.mcstructure` file. The included `demoNavi.cmb` is the first example. Python 3.10 or newer is required.
 
-## Desktop app
+## Desktop app and workspace
 
-On macOS, double-click `CMB Compiler.app` in this folder. Choose a `.cmb` file, then click **Compile both**. The app writes the full and tower-only `.mcstructure` files to a `build` folder beside the source file. You can choose another output folder in the window and open it after compiling. Compiler errors appear in the window with their source line and column.
+Put each project in its own folder under `workspace/`, with its `.cmb` source inside. The GUI's file picker starts in that workspace. Choose a `.cmb` file and click **Compile both**. The app writes the full and tower-only `.mcstructure` files to a `build` folder beside the source file. You can choose another output folder in the window and open it after compiling. Compiler errors appear in the window with their source line and column.
 
-If the app bundle is unavailable on another system, run `.venv/bin/python -m cmb.gui` from this folder (or `cmb-gui` after installing the package). The GUI uses Python's built-in Tkinter.
+**macOS:** Double-click `CMB Compiler.app` in this folder. The launcher uses this folder's `.venv`, creating it and installing dependencies on first run if needed. Python 3.10 or newer with Tkinter is required. Keep the app bundle in this folder; it uses the source code beside it.
+
+**Windows 11:** Double-click `CMB Compiler.bat` in this folder. The launcher creates a separate `.venv-win` and installs dependencies on first run, then opens the GUI. Install Python 3.10 or newer with Tkinter first, and allow `py` or `python` on your PATH. Keep the batch file in this folder. Windows execution has not been tested on a Windows machine yet.
+
+The app uses Python's built-in Tkinter. Agents working on `.cmb` projects should read `AGENTS.md`, which specifies CMB syntax and the Minecraft Bedrock command target.
 
 ## Install and compile
 

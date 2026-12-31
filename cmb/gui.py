@@ -63,11 +63,14 @@ class CompilerApp:
         frame.rowconfigure(8, weight=1)
 
         root.bind("<Command-o>", lambda _event: self.choose_source())
+        root.bind("<Control-o>", lambda _event: self.choose_source())
 
     def choose_source(self) -> None:
+        workspace = Path(__file__).resolve().parents[1] / "workspace"
         selected = filedialog.askopenfilename(
             parent=self.root, title="Choose a CMB file",
             filetypes=[("CMB files", "*.cmb"), ("All files", "*")],
+            initialdir=str(workspace if workspace.is_dir() else Path.home()),
         )
         if selected:
             self.source.set(selected)
