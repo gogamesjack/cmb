@@ -4,7 +4,7 @@ CMB turns concise command-block source into a Minecraft Bedrock `.mcstructure` f
 
 ## Desktop app and workspace
 
-Put each project in its own folder under `workspace/`, with its `.cmb` source inside. The GUI's file picker starts in that workspace. Choose a `.cmb` file and click **Compile both**. The app writes the full and tower-only `.mcstructure` files to a `build` folder beside the source file. You can choose another output folder in the window and open it after compiling. Compiler errors appear in the window with their source line and column.
+Put each project in its own folder under `workspace/`, with its `.cmb` source inside. The GUI is a small IDE: its left pane lists workspace projects, and its editor supports new, open, save, undo, and CMB syntax colors. **Check** validates both layouts without writing files. **Compile both** saves the source and writes the full and tower-only `.mcstructure` files to a `build` folder beside it. Errors appear in the Problems pane; double-click one to jump to its source line. Choose another output folder from the File menu when needed. Keyboard shortcuts use Command on macOS and Control on Windows: N, O, S, K for Check, and B for Compile.
 
 **macOS:** Double-click `CMB Compiler.app` in this folder. The launcher uses this folder's `.venv`, creating it and installing dependencies on first run if needed. Python 3.10 or newer with Tkinter is required. Keep the app bundle in this folder; it uses the source code beside it.
 

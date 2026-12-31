@@ -6,7 +6,7 @@ This repository compiles `.cmb` source files into **Minecraft Bedrock Edition** 
 
 - Put each new project in its own folder under `workspace/`. Keep its `.cmb` source there. Compiled files go into that project's `build/` folder by default.
 - `cmb/parser.py` parses CMB; `cmb/semantics.py` checks RAM declarations and values; `cmb/commands.py` lowers CMB shorthand; `cmb/compiler.py` builds the two layouts; `structureblock.py` writes Bedrock NBT.
-- `cmb/gui.py` is the cross-platform Tkinter GUI. `CMB Compiler.app` launches it on macOS; `CMB Compiler.bat` launches it on Windows 11.
+- `cmb/gui.py` is the cross-platform Tkinter IDE with a workspace tree, syntax-colored editor, diagnostics, and both structure builds. `CMB Compiler.app` launches it on macOS; `CMB Compiler.bat` launches it on Windows 11.
 - `README.md` documents usage and layout. Run `python -m unittest discover -s tests -v` in an installed environment after changing the compiler.
 
 ## CMB syntax
