@@ -1,0 +1,22 @@
+{
+  "edition": "Minecraft Bedrock Edition",
+  "target": "1.21 starter catalog",
+  "coverage": "Common commands and example particles only; unknown commands are passed through to Bedrock",
+  "commands": {
+    "tp": {"signature": "tp <target> <destination> [facing <entity|position>]", "detail": "Teleport an entity."},
+    "teleport": {"signature": "teleport <target> <destination> [facing <entity|position>]", "detail": "Teleport an entity."},
+    "execute": {"signature": "execute <subcommands> run <command>", "detail": "Run a command with changed context or conditions."},
+    "setblock": {"signature": "setblock <position> <block> [mode]", "detail": "Set one block."},
+    "fill": {"signature": "fill <from> <to> <block> [mode]", "detail": "Fill an area."},
+    "summon": {"signature": "summon <entity> [name] [position]", "detail": "Summon an entity; Bedrock also has facing and event forms."},
+    "particle": {"signature": "particle <effect> [position]", "detail": "Display a particle."},
+    "scoreboard": {"signature": "scoreboard <objectives|players> <operation> ...", "detail": "Manage scoreboards."},
+    "tickingarea": {"signature": "tickingarea <add|remove|list> ...", "detail": "Manage ticking areas."},
+    "say": {"signature": "say <message>", "detail": "Broadcast text."},
+    "give": {"signature": "give <target> <item> [amount]", "detail": "Give items."},
+    "clear": {"signature": "clear <target> [item] [data] [maxCount]", "detail": "Remove items."},
+    "tag": {"signature": "tag <target> <add|remove|list> [name]", "detail": "Manage entity tags."},
+    "effect": {"signature": "effect <target> <effect> [seconds] [amplifier] [hideParticles]", "detail": "Apply an effect."}
+  },
+  "particles": ["minecraft:basic_flame_particle", "minecraft:basic_smoke_particle", "minecraft:heart_particle", "minecraft:critical_hit_emitter", "minecraft:totem_particle", "minecraft:wind_explosion_emitter"]
+}

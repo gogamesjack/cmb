@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmb-bedrock"
+version = "0.2.0"
+description = "CMB compiler for Minecraft Bedrock command-block structures"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["nbtlib>=2.0,<3"]
+
+[project.scripts]
+cmb = "cmb.__main__:main"
+cmb-towers = "cmb.__main__:towers_main"
+cmb-gui = "cmb.gui:main"
+
+[tool.setuptools]
+py-modules = ["commandBlock", "structureblock"]
+
+[tool.setuptools.packages.find]
+include = ["cmb*"]
+
+[tool.setuptools.package-data]
+cmb = ["ram_palette.json"]

@@ -1,0 +1,83 @@
+preload = true;
+
+// Every score is stored on the individual endermite, not on a fake player.
+BOMBCHUS = @e[type=endermite,name=Bombchus,tag=!bcSpent];
+BOMB_NEW = @e[type=endermite,name=Bombchu,tag=!bcReady];
+BOMB = @e[type=endermite,name=Bombchu,tag=bcReady,tag=!bcExploded];
+BOMB_LIVE = @e[type=endermite,name=Bombchu,tag=bcReady,tag=!bcExploded,scores={bcTimer=1..}];
+BOMB_DONE = @e[type=endermite,name=Bombchu,tag=bcReady,tag=!bcExploded,scores={bcTimer=0}];
+BOMB_FLOOR = @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcTimer=1..,bcSurface=0}];
+BOMB_CLIMB = @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcTimer=1..,bcSurface=1}];
+BOMB_CEILING = @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcTimer=1..,bcSurface=2}];
+BOMB_DESCEND = @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcTimer=1..,bcSurface=3}];
+
+// Multi-hand: TARGETS is replaced by the argument at each use.
+KILL TARGETS = /execute asat TARGETS run tp @s ~ -100 ~;
+
+first {
+    scoreboard objectives add bcTimer dummy;
+    scoreboard objectives add bcSurface dummy;
+}
+
+last {
+    scoreboard objectives remove bcTimer;
+    scoreboard objectives remove bcSurface;
+}
+
+bombchuSpawn {
+    A: asat BOMBCHUS summon endermite "Bombchu" ~ ~ ~;
+    U: asat BOMB_NEW tp self ~ ~ ~ facing @p;
+    U: as BOMB_NEW scoreboard players set self bcTimer 400;
+    U: as BOMB_NEW scoreboard players set self bcSurface 0;
+    U: as BOMB_NEW tag self add bcReady;
+    U: as BOMBCHUS tag self add bcSpent;
+    U: KILL @e[type=endermite,name=Bombchus,tag=bcSpent];
+}
+
+bombchuMove {
+    // Touching the target block, including directly beneath or above, expires the fuse.
+    A: asat BOMB if block ~ ~-1 ~ minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: asat BOMB if block ~ ~ ~ minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: asat BOMB if block ~ ~1 ~ minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: asat BOMB if block ~1 ~ ~ minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: asat BOMB if block ~-1 ~ ~ minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: asat BOMB if block ~ ~ ~1 minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: asat BOMB if block ~ ~ ~-1 minecraft:infested_cobblestone run scoreboard players set self bcTimer 0;
+    U: as BOMB_LIVE scoreboard players remove self bcTimer 1;
+    U: as BOMB_LIVE effect self slowness 1 255 true;
+
+    // Surface score: 0 floor, 1 climbing, 2 ceiling, 3 descending.
+    // Values 10-13 stage transitions so a Bombchu changes mode only next tick.
+    U: asat BOMB_FLOOR tp self ~ ~ ~ facing @p;
+    U: asat BOMB_FLOOR tp self ~ ~ ~ ~ 0;
+    U: asat BOMB_FLOOR unless block ^ ^ ^-1 minecraft:air run scoreboard players set self bcSurface 11;
+    U: asat BOMB_FLOOR tp self ^ ^ ^-0.2;
+
+    U: asat BOMB_CLIMB tp self ~ ~ ~ facing @p;
+    U: asat BOMB_CLIMB tp self ~ ~ ~ ~ 90;
+    U: asat BOMB_CLIMB unless block ~ ~1 ~ minecraft:air run scoreboard players set self bcSurface 12;
+    U: execute as BOMB_CLIMB at @s rotated ~ 0 if block ^ ^ ^-1 minecraft:air run scoreboard players set @s bcSurface 10;
+    U: asat BOMB_CLIMB tp self ~ ~0.2 ~;
+
+    U: asat BOMB_CEILING tp self ~ ~ ~ facing @p;
+    U: asat BOMB_CEILING tp self ~ ~ ~ ~ 0;
+    U: asat BOMB_CEILING if block ~ ~1 ~ minecraft:air run scoreboard players set self bcSurface 13;
+    // Snap just under the ceiling block to counter endermite gravity.
+    U: execute as BOMB_CEILING at @s positioned ~ ~1 ~ align y positioned ~ ~-0.35 ~ run tp @s ~ ~ ~;
+    U: asat BOMB_CEILING tp self ^ ^ ^-0.2;
+
+    U: asat BOMB_DESCEND unless block ~ ~-1 ~ minecraft:air run scoreboard players set self bcSurface 10;
+    U: asat BOMB_DESCEND tp self ~ ~-0.2 ~;
+
+    U: as @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcSurface=10}] scoreboard players set self bcSurface 0;
+    U: as @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcSurface=11}] scoreboard players set self bcSurface 1;
+    U: as @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcSurface=12}] scoreboard players set self bcSurface 2;
+    U: as @e[type=endermite,name=Bombchu,tag=bcReady,scores={bcSurface=13}] scoreboard players set self bcSurface 3;
+}
+
+bombchuExplode {
+    A: asat BOMB_DONE fill ~-1 ~-1 ~-1 ~1 ~1 ~1 minecraft:air replace minecraft:infested_cobblestone;
+    U: asat BOMB_DONE particle minecraft:wind_explosion_emitter ~ ~ ~;
+    U: as BOMB_DONE tag self add bcExploded;
+    U: KILL @e[type=endermite,name=Bombchu,tag=bcExploded];
+}

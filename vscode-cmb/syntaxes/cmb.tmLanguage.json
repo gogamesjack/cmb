@@ -1,0 +1,13 @@
+{
+  "scopeName": "source.cmb",
+  "patterns": [
+    {"name": "comment.line.double-slash.cmb", "match": "//.*$"},
+    {"name": "entity.name.type.tower.cmb", "match": "^\\s*[A-Za-z_][A-Za-z_0-9]*(?=\\s*\\{)"},
+    {"name": "keyword.control.block.cmb", "match": "\\b(?:R|A|U|C|I)(?=:)"},
+    {"name": "keyword.control.cmb", "match": "\\b(?:first|last|preload|true|false|int2|if|unless|and|as|at|asat|self|ON|OFF|TOGGLE)\\b"},
+    {"name": "variable.other.alias.cmb", "match": "\\b[A-Z][A-Z_0-9]+\\b"},
+    {"name": "constant.numeric.cmb", "match": "\\b\\d+\\b"},
+    {"name": "variable.language.selector.cmb", "match": "@[apres](?:\\[[^\\]]*\\])?"},
+    {"name": "string.quoted.double.cmb", "begin": "\"", "end": "\""}
+  ]
+}
