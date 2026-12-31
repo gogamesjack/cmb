@@ -13,6 +13,18 @@ BOMBCHU = Path(__file__).resolve().parents[1].joinpath("demoBombchu.cmb").read_t
 
 
 class CompilerTests(unittest.TestCase):
+    def test_single_compiler_modes_write_separate_files(self):
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "sample.cmb"
+            source.write_text(DEMO, encoding="utf-8")
+            _, full = compile_file(source)
+            towers = source.parent / "build" / "sample_towers.mcstructure"
+            self.assertTrue(full.is_file())
+            self.assertFalse(towers.exists())
+            _, compact = compile_file(source, towers_only=True)
+            self.assertEqual(compact, towers)
+            self.assertTrue(compact.is_file())
+
     def test_gui_compile_pair_writes_both_outputs(self):
         with TemporaryDirectory() as folder:
             source = Path(folder) / "sample.cmb"

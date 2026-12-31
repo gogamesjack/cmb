@@ -4,7 +4,16 @@ CMB turns concise command-block source into a Minecraft Bedrock `.mcstructure` f
 
 ## Desktop app and workspace
 
-Put each project in its own folder under `workspace/`, with its `.cmb` source inside. The GUI is a small IDE: its left pane lists workspace projects, and its editor supports new, open, save, undo, and CMB syntax colors. **Check** validates both layouts without writing files. **Compile both** saves the source and writes the full and tower-only `.mcstructure` files to a `build` folder beside it. Errors appear in the Problems pane; double-click one to jump to its source line. Choose another output folder from the File menu when needed. Keyboard shortcuts use Command on macOS and Control on Windows: N, O, S, K for Check, and B for Compile.
+Put each project in its own folder under `workspace/`, with its `.cmb` source inside. The GUI is a small IDE: its left pane lists workspace projects, and its editor supports new, open, save, undo, and CMB syntax colors. **Check** validates both layouts without writing files. **Full** runs the large compiler with bootstrap, RAM, and supports. **Towers** runs the compact tower-only compiler. **Compile both** runs both and writes both `.mcstructure` files. Each compile action saves the source first. Output goes to a `build` folder beside the source file by default. Errors appear in the Problems pane; double-click one to jump to its source line. Choose another output folder from the File menu when needed. Keyboard shortcuts use Command on macOS and Control on Windows: N, O, S, K for Check, and B for Compile both.
+
+The IDE launchers are in the top-level `cmb` folder:
+
+| System | IDE location in this project | Open it |
+| --- | --- | --- |
+| macOS | `CMB Compiler.app` | Double-click the app bundle. |
+| Windows 11 | `CMB Compiler.bat` | Double-click the batch file. |
+
+On this Mac, the full IDE path is `/Users/jackleskowski/Downloads/cmb/CMB Compiler.app`. On Windows 11, the path is `CMB Compiler.bat` inside whichever folder you copied the `cmb` project to.
 
 **macOS:** Double-click `CMB Compiler.app` in this folder. The launcher uses this folder's `.venv`, creating it and installing dependencies on first run if needed. Python 3.10 or newer with Tkinter is required. Keep the app bundle in this folder; it uses the source code beside it.
 

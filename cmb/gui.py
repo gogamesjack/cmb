@@ -8,7 +8,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from .compiler import compile_both_file, compile_source
+from .compiler import compile_both_file, compile_file, compile_source
 from .model import CMBError
 
 
@@ -56,6 +56,8 @@ class CMBIDE:
         menu.add_cascade(label="File", menu=files)
         build = tk.Menu(menu, tearoff=False)
         build.add_command(label="Check CMB", command=self.check_source)
+        build.add_command(label="Compile Full Structure", command=self.compile_full)
+        build.add_command(label="Compile Towers Only", command=self.compile_towers)
         build.add_command(label="Compile Both Structures", command=self.compile)
         menu.add_cascade(label="Build", menu=build)
         self.root.configure(menu=menu)
@@ -67,6 +69,7 @@ class CMBIDE:
         toolbar.pack(fill="x", pady=(0, 8))
         for label, action in [("New", self.new_file), ("Open", self.open_file),
                               ("Save", self.save_file), ("Check", self.check_source),
+                              ("Full", self.compile_full), ("Towers", self.compile_towers),
                               ("Compile both", self.compile)]:
             ttk.Button(toolbar, text=label, command=action).pack(side="left", padx=(0, 6))
         ttk.Button(toolbar, text="Refresh files", command=self.refresh_workspace).pack(side="right")
@@ -297,6 +300,27 @@ class CMBIDE:
             self.status.set(f"Built {full.name} and {towers.name}")
             self.problems.insert("end", str(full))
             self.problems.insert("end", str(towers))
+
+    def compile_full(self) -> None:
+        self._compile_one(towers_only=False)
+
+    def compile_towers(self) -> None:
+        self._compile_one(towers_only=True)
+
+    def _compile_one(self, *, towers_only: bool) -> None:
+        if not self.save_file():
+            return
+        self._clear_problems()
+        folder = self.output_folder or self.path.parent / "build"
+        name = self.path.stem + ("_towers" if towers_only else "") + ".mcstructure"
+        try:
+            _, output = compile_file(self.path, folder / name, towers_only=towers_only)
+        except (CMBError, ValueError, OSError) as error:
+            self._show_error(error)
+        else:
+            self.output_folder = output.parent
+            self.status.set(f"Built {output.name}")
+            self.problems.insert("end", str(output))
 
     def choose_output(self) -> None:
         initial = self.output_folder or WORKSPACE

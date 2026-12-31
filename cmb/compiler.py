@@ -186,7 +186,7 @@ def compile_source(source: str, *, palette_path: str | Path | None = None, tower
 
 def compile_file(source_path: str | Path, output_path: str | Path | None = None, *, palette_path: str | Path | None = None, towers_only: bool = False) -> tuple[Build, Path]:
     source_path = Path(source_path)
-    build = compile_source(source_path.read_text(), palette_path=palette_path, towers_only=towers_only)
+    build = compile_source(source_path.read_text(encoding="utf-8"), palette_path=palette_path, towers_only=towers_only)
     default_name = source_path.stem + ("_towers" if towers_only else "") + ".mcstructure"
     destination = output_path or source_path.parent / "build" / default_name
     # A repeat CLI build should replace its own generated artifact.
@@ -196,7 +196,7 @@ def compile_file(source_path: str | Path, output_path: str | Path | None = None,
 def compile_both_file(source_path: str | Path, output_dir: str | Path | None = None) -> tuple[Path, Path]:
     """Compile both layouts before writing either output file."""
     source_path = Path(source_path)
-    source = source_path.read_text()
+    source = source_path.read_text(encoding="utf-8")
     full = compile_source(source)
     towers = compile_source(source, towers_only=True)
     folder = Path(output_dir) if output_dir is not None else source_path.parent / "build"
